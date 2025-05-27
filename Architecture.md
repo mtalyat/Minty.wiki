@@ -4,6 +4,8 @@ This is an overview of the architecture for the Minty game engine. All of the co
 
 # Application
 
+![Application diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/Application.png)
+
 The Application is a high level class that handles running a "game loop" for a single application. The Application class is completely optional. It's only responsibility is organizing the game loop- all of its actions are done by calling functions from the Context that it is given.
 
 This includes the following step, in this order:
@@ -61,7 +63,7 @@ This will clean up any resources used by the Application loop objects.
 
 # Context
 
-DIAGRAM
+![Context diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/Context.png)
 
 The Context holds all of the data needed to run a Minty program. A Context consists of a Window, all necessary managers, and a list of registered components and a list of registered systems.
 
@@ -77,8 +79,6 @@ When a Context is created, it will create a Window, register the Components and 
 When a Context is destroyed, it will dispose of the managers in the reverse order they were initialized in. This, again, is due to the same dependencies as above, but in reverse.
 
 # Manager
-
-DIAGRAM
 
 A Manager is a class that is used to manage resources or functionality within the engine. For example, the RenderManager handles all rendering, the AssetManager handles loading and unloading assets, etc. Each Manager will have a set of virtual functions that other Managers can optionally override. Managers are expected to call their parent's copy of each respective function. This is especially important for `initialize()` and `dispose()`, which do perform some actions in the base Manager class.
 
@@ -112,6 +112,8 @@ This function is used to handle an Event that has occurred. After an Event has b
 
 # MemoryManager
 
+![MemoryManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/MemoryManager.png)
+
 The Memory Manager handles allocating and deallocating memory. By default, C++ allows you to allocate memory on the stack or the heap. The Memory Manager pre-allocates a bunch of data on the heap, in an effort to reduce the number of new calls, and to speed up some operations.
 
 By default, all objects within Minty will default to the Default allocator (Dynamic Memory), but they can be specified using a constructor argument what type of allocator to use.
@@ -136,7 +138,7 @@ Dynamic Memory is any memory that is allocated on the heap using malloc or new. 
 
 # JobManager
 
-DIAGRAM
+![JobManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/JobManager.png)
 
 The JobManager handles batching and running tasks, spread across multiple threads on the system. A task, also known as a Job, can be queued up to be ran. As soon as a thread is available, it will take ownership of the Job and run it.
 
@@ -146,7 +148,7 @@ After a Job has completed, it has an opportunity to run a callback function, kno
 
 # RenderManager
 
-DIAGRAM
+![RenderManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/RenderManager.png)
 
 The RenderManager does not store a lot of data by itself. It mostly serves as the focal point for rendering tasks, such as start/end frames, start/end render passes, bind resources, and draw commands. Most of the complicated code is abstracted away.
 
@@ -154,7 +156,7 @@ The RenderManager holds default Assets for a couple of types for a few specific 
 
 # AudioManager
 
-DIAGRAM
+![AudioManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/AudioManager.png)
 
 The AudioManager handles all of the audio output within the engine. It will stop all sounds when it is disposed of.
 
@@ -184,7 +186,7 @@ The Audio Manager can also easily handle background sound, like music. This has 
 
 # Asset Manager
 
-DIAGRAM
+![AssetManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/AssetManager.png)
 
 The Asset Manager handles the loading and unloading of Assets. Loading and unloading can either be done from a Wrap file (custom archive file), or by loading the asset directly from the disk. Typically, you will want to read from a Wrap file with a published game, but you could easily read from the file system, if you want to be able to edit the assets easily, or expose them to the user for some reason.
 
@@ -202,7 +204,7 @@ It will likely be used for connected controllers, so that and other data is pers
 
 # Scene Manager
 
-DIAGRAM
+![SceneManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/SceneManager.png)
 
 The Scene Manager handles the active Scene, and loading new Scenes. The active Scene will receive the same function calls that the Manager itself receives, such as `update()`, `render()`, `handle_event()`, etc. It can also be used to load Scenes, although this uses the Context's AssetManager in the background.
 
@@ -210,13 +212,13 @@ When a Scene is set as active, it will not immediately make it the next Scene. T
 
 # System Manager
 
-DIAGRAM
+![SystemManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/SystemManager.png)
 
 A System Manager controls Systems. This Manager does not live within a Context, but instead, within a Scene. It will pass all of its events onto each System that lives within the System Manager.
 
 # Entity Manager
 
-DIAGRAM
+![EntityManager diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/EntityManager.png)
 
 An Entity Manager controls Entities and Components. The Entity Manager uses EnTT under the hood. On top of that, it provides other functionality, such as complex hierarchical management, updating dirty Transform components, and other ECS management.
 
@@ -224,7 +226,7 @@ Additionally, the Entity Manager keeps tracks of any UUIDs used for each Entity.
 
 # Scene
 
-DIAGRAM
+![Scene diagram.](https://github.com/mtalyat/Minty/blob/main/Images/Wiki/Scene.png)
 
 The Scene is a collection of entities, components, and systems. Each Scene consists of an EntityManager, which controls all Entities and Components within the Scene, and a SystemManager, which controls all of the Systems within the Scene. It also has a list of Assets which are "owned" by the Scene.
 
