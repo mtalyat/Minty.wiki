@@ -2,7 +2,229 @@ This page is a list of Minty engine file types and how they are structured. All 
 
 # Syntax
 
+# Components
+
+## AnimatorComponent
+
+Stores data for Animators on an Entity.
+
+    Animator: [UUID]
+
+| Tag | Description |
+| --- | --- |
+| Animator | The UUID of the Animator to use. |
+
+## AudioListenerComponent
+
+The ears of the Scene. All spatial audio is related to the Entity with this Component.
+
+This component has no values.
+
+## AudioSourceComponent
+
+An Entity with this Component emits spatial audio.
+
+    AudioClip: [UUID]
+    Play: True
+    Volume: 1.0
+    Attenuation: LinearDistance
+    AttenuationRollOff: 1.0
+    Min: 0.1
+    Max: 100.0
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| AudioClip | -- | The UUID of the AudioClip to play. |
+| Play | `True` or `False` | When true, the AudioSourceComponent will begin to play music as soon as it is able. |
+| Volume | `[0, 1]` | The volume of the AudioSourceComponent. |
+| Attenuation | `InverseDistance`, `LinearDistance`, or `ExponentialDistance` | Defines how the audio becomes quieter as the distance increases between the AudioListenerComponent and this AudioSourceComponent. |
+| AttenuationRollOff | -- | -- |
+| Min | `[0, inf)` | The near distance for the audio source. Anything closer than this distance will be at 100% volume. |
+| Max | `[0, inf)` | The far distance for the audio source. Anything further than this distance will be at 0% volume. |
+
+## CameraComponent
+
+Stores data for a Camera. A rendered Camera will be rendered from the transformation of the Entity this Component is attached to.
+
+    Camera: [UUID]
+
+| Tag | Description |
+| --- | --- |
+| Camera | The UUID of the Camera to use. |
+
+## CanvasComponent
+
+Stores data for a Canvas.
+
+    Resolution: (1920, 1080)
+
+| Tag | Description |
+| --- | --- |
+| Resolution | The Float2 Resolution of the Canvas to use. This is a virtual Canvas size. All child UITransforms will act as if they are within a screen of this size, even if the real screen size is different. |
+
+## DirtyComponent
+
+Marks a Transform on a Component as dirty, and needs to be updated.
+
+This component has no values.
+
+## EnabledComponent
+
+Enabled a Component and allows it to be updated, drawn, etc.
+
+This component has no values.
+
+## Layer Component
+
+Holds the Layer(s) that this Entity belongs to.
+
+    Layer: 1
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Layer | [0, inf) | The Layer(s) an Entity is on. These are flags, represented as an integer. |
+
+## MeshComponent
+
+Holds a Mesh for an Entity.
+
+    Type: Custom
+    Mesh: [UUID]
+    Material: [UUID]
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Type | `Empty`, `Custom` or any other `Minty::MeshType` | The type of the Mesh. If the Type is anything other than Custom, the Mesh Tag can be omitted. |
+| Mesh | -- | The UUID to the Mesh. |
+| Material | -- | The Material to use when rendering this Mesh. |
+
+## NameComponent
+
+Holds the name of an Entity.
+
+    Name: MyName
+
+| Tag | Description |
+| --- | --- |
+| Name | The name of the Entity. |
+
+## RelationshipComponent
+
+Holds the relational information between this Entity and those around it.
+
+    Parent: [UUID]
+
+| Tag | Description |
+| --- | --- |
+| Parent | The UUID of the parent Entity. |
+
+## SpriteComponent
+
+Holds data to render a Sprite.
+
+    Sprite: [UUID]
+    Color: #ffffffff
+
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Sprite | -- | The UUID to the Sprite to use. |
+| Color | A hex value or color name | The Color to render the Sprite with. |
+
+## TextComponent
+
+Holds text to render.
+
+    Text: MyText
+    Color: Black
+    Font: [UUID]
+    Size: 32
+    Flags: None
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Text | -- | The text to render. |
+| Color | A hex value or color name | The Color to render the Text with. |
+| Font | -- | The Font to use to render the Text. |
+| Size | [1, inf) | The size of the Font to use to render the Text. |
+| Flags | `None`, or any combination of `Italic`, `Bold` | The flags of the Font to use to render the Text. |
+
+## TransformComponent
+
+Holds a Transform for an Entity.
+
+    Position: (0, 0, 0)
+    Rotation: (0, 0, 0)
+    Scale: (1, 1, 1)
+
+| Tag | Description |
+| --- | --- |
+| Position | The Float3 position of the Entity within the Scene. |
+| Rotation | The Float3 euler angles of the Entity within the Scene. |
+| Scale | The Float3 scale of the Entity within the Scene. |
+
+## UITransformComponent
+
+Holds a UITransform for an Entity.
+
+    AnchorMode: TopLeft
+    X: 10
+    Y: 10
+    Z: 0.2
+    Width: 100
+    Height: 200
+
+OR
+
+    AnchorMode: All
+    Left: 100
+    Top: 100
+    Depth: 0.2
+    Right: 100
+    Bottom: 100
+
+| Tag | Alt Tag | Values | Description |
+| --- | --- | --- | --- |
+| AnchorMode | -- | `All`, `None`, or any combination of `Top`, `Middle`, `Bottom`, and `Left`, `Center` and `Right`. | The AnchorMode flags for this UITransform. Anchors itself relative to its parent. Using `TopBottom` or `LeftRight` will stretch that respective direction, and use their respective values instead of `X`, `Y`, `Width`, `Height` |
+| X | Left | `(-inf, inf)` | The X position of the Entity, OR, the Left offset of the Entity. |
+| Y | Top | `(-inf, inf)` | The Y position of the Entity, OR, the Top offset of the Entity. |
+| Z | Depth | `[0, 1]` | The Z position of the Entity, OR, the Depth of the Entity. This determines rendering order. 0 is the top, and 1 is the bottom. |
+| Width | Right | `(-inf, inf)` | The width of the Entity, OR, the Right offset of the Entity. |
+| Height | Bottom | `(-inf, inf)` | The height of the Entity, OR, the Bottom offset of the Entity. |
+
+## UUIDComponent
+
+This component holds a UUID for an Entity. It does not store the value like normal Components, instead, it is directly tied into the Entity line. For example:
+
+    MyEntity: [UUID]
+
+## VisibleComponent
+
+Makes a Component Visible and allows it to be drawn.
+
+This component has no values.
+
+# Systems
+
+All systems do not have data. For now, just use their names in the Scene file.
+
 # File Types
+
+## AudioClip Files (.mp3, .wav)
+
+While AudioClip files do not hold Minty information in their asset file, they do have Minty information in their meta files.
+
+    Volume: 1.0
+    Loop: True
+    LoopPoint: 0.5
+    Exclusive: False
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Volume | `[0, 1]` | The initial olume of the AudioClip. |
+| Loop | `True` or `False` | Set to true to restart after ending, otherwise the clip will play one time. |
+| LoopPoint | `[0, clip duration]` | After looping, start the next loop here. |
+| Exclusive | `True` or `False` | If this is exclusive, only one copy of this sound can play at one time. |
 
 ## Camera Files (.mcam)
 
@@ -16,15 +238,15 @@ A configuration file for a Camera Asset.
     AspectRatio: 1.77777
     RenderTarget: [UUID]
 
-| Tag | Description |
-| --- | --- |
-| Perspective | The perspective of the Camera. Can be `Orthographic` or `Perspective`. |
-| FOV | The Field of View of the Camera. Must be > 0. |
-| Near | The near distance of the Camera. Any geometry closer to the camera than this will be discarded. |
-| Far | The far distance of the Camera. Any geometry further from the camera than this will be discarded. |
-| Color | The background/clear Color of the Camera. |
-| AspectRatio | The aspect ratio of the Camera. |
-| RenderTarget | The UUID of the RenderTarget that this Camera is rendering to. | 
+| Tag | Values | Description |
+| --- | --- | --- |
+| Perspective | `Orthographic` or `Perspective` | The perspective of the Camera. |
+| FOV | `(0, inf)` | The Field of View of the Camera. |
+| Near | `[0, inf)` | The near distance of the Camera. Any geometry closer to the camera than this will be discarded. |
+| Far | `[0, inf)` | The far distance of the Camera. Any geometry further from the camera than this will be discarded. |
+| Color | -- | The background/clear Color of the Camera. |
+| AspectRatio | `(0, inf)` | The aspect ratio of the Camera. |
+| RenderTarget | -- | The UUID of the RenderTarget that this Camera is rendering to. | 
 
 ## Font Files (.mfnt)
 
