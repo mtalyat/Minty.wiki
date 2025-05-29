@@ -1,4 +1,4 @@
-This page is a list of Minty engine file types and how they are structured. All files, components, etc. are case-sensitive. The examples for each of the following use the default values, or use "My___" if the default would normally be empty. Any instance of `[UUID]` is expected to be a UUID, such as def0000000000014
+This page is a list of Minty engine file types and how they are structured. All files, components, etc. are case-sensitive. The examples for each of the following use the default values, or use "My___" if the default would normally be empty. Any instance of `[UUID]` is expected to be a `UUID`, such as `def0000000000014`.
 
 # Syntax
 
@@ -218,7 +218,7 @@ A Sprite is a slice of a Texture. It is optimized to reduce the number of textur
 
 | Tag | Values | Description |
 | --- | --- | --- |
-| Texture | `UUID` | A UUID pointing to the Texture to use for this Sprite. |
+| Texture | -- | A UUID pointing to the Texture to use for this Sprite. |
 | CoordinateMode | `Normalized` or `Pixel` | If set to `Normalized`, `Offset`, `Size` and `Pivot` will have their values be in the range of `[0, 1]`. If set to `Pixel`, their values will be in the range of `[0, size)`, where `size` is the width or height of the Texture in pixels, respectively. |
 | Offset | `(X, Y)` | The offset of this Sprite within the Texture. |
 | Size | `(Width, Height)` | The size of this Sprite within the Texture. |
