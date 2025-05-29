@@ -2,6 +2,24 @@ This page is a list of Minty engine file types and how they are structured. All 
 
 # Syntax
 
+Minty Files are essentially a tree of nodes. Here is a snippet of how different things are represented:
+
+    : MyRootValue
+    MyNode
+        MyChildNode: Value
+            MyGrandchildNode
+    MyList
+        - MyListItem
+        - MyListItem
+        - MyListItem
+    MyList2
+        0: MyListItem
+        1: MyListItem
+        2: MyListItem
+    MyMap
+        MyKey: MyValue
+        MyKey2: MyValue2
+
 # Components
 
 ## AnimatorComponent
