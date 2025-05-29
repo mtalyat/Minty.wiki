@@ -131,6 +131,34 @@ or
 | RenderPass | The UUID to the RenderPass that this RenderTarget uses. |
 | Images | Either `Surface`, or a list of UUIDs to the Images that this RenderTarget will draw to upon rendering. |
 
+## Scene Files (.msce)
+
+A Scene configuration file.
+
+    Assets
+        - Path/To/File.png
+    Systems
+	Animation
+	Audio
+	Render
+    Entities
+	World Camera
+	    Transform
+	        Position: (0, 0, 0)
+	        Rotation: (0, 0, 0)
+	        Scale: (1, 1, 1)
+	    Camera
+	        Camera: def000000000001d
+	    Visible
+	    Enabled
+	    AudioListener
+
+| Tag | Description |
+| --- | --- |
+| Assets | This is a list of paths to Assets to load. These can either by physical files to files on the disk, or virtual files to files within Wrap files. |
+| Systems | This is a collection of Systems that shall be loaded into the Scene when the Scene is loaded. |
+| Entities | This is a collection of Entities and Components that shall be loaded into the Scene when the Scene is loaded. |
+
 ## Shader Files (.msha)
 
 A Shader configuration file. Used to define how a Shader behaves, what sort of inputs it has, and more.
