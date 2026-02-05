@@ -1,4 +1,8 @@
-This page is a list of Minty engine file types and how they are structured. All files, components, etc. are case-sensitive and their values are order-sensitive. The examples for each of the following use the default values, or use "My___" if the default would normally be empty. Any instance of `[UUID]` is expected to be a `UUID`, such as `def0000000000014`.
+This page is a list of Minty engine file types and how they are structured. All files, components, etc. are case-sensitive and their values are order-sensitive. The examples for each of the following use the default values, or use "My___" if the default would normally be empty. Any instance of `[UUID]` is expected to be a `UUID`, such as `def0000000000014`. To use prefabs, read the section about the PrefabComponent.
+
+For convenience, there is a VS Code extension "Minty Support" to assist you with usage of Minty files. Check it out on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mtalyat.minty-support) or on the [GitHub repository](https://github.com/mtalyat/Minty-VsCode/tree/master).
+
+![An example of the Minty Support ](https://raw.githubusercontent.com/mtalyat/Minty-VsCode/refs/heads/master/minty-support/images/example.png)
 
 # Syntax
 
@@ -8,19 +12,35 @@ Minty Files are essentially a tree of nodes. Here is a snippet of how different 
     MyNode
         MyChildNode: Value
             MyGrandchildNode
-    MyList
+    MyUnorderedList
         - MyListItem
         - MyListItem
         - MyListItem
-    MyList2
+    MyOrderedList
         0: MyListItem
         1: MyListItem
         2: MyListItem
     MyMap
         MyKey: MyValue
         MyKey2: MyValue2
+    # This is a single line comment.
+    ###
+    This is a multi-line comment.
+    ###
 
 # Components
+
+There are two types of components: components and tags. Components hold at least some data, and tags do not. Some operations, such as `get_component()`, do not work on tags, since there is no data that is stored for them. `has_component()` will still work, however.
+
+Many components have a "primary" value. This primary value can be shorthanded. For example, with `Transform`, `Position` is the primary value. In this instance, these two definitions of a `Transform` at position `(0, 4, 10)` are equal:
+
+    # Option 1: Use the named value
+    Transform
+        Position: (0, 4, 10)
+
+    # Option 2: Use the shorthand
+    Transform: (0, 4, 10)
+
 
 ## AnimatorComponent
 
@@ -30,9 +50,9 @@ Stores data for Animators on an Entity.
 
 | Tag | Description |
 | --- | --- |
-| Animator | The UUID of the Animator to use. |
+| Animator | (PRIMARY) The UUID of the Animator to use. |
 
-## AudioListenerComponent
+## AudioListenerTag
 
 The ears of the Scene. All spatial audio is related to the Entity with this Component.
 
@@ -52,7 +72,7 @@ An Entity with this Component emits spatial audio.
 
 | Tag | Values | Description |
 | --- | --- | --- |
-| AudioClip | -- | The UUID of the AudioClip to play. |
+| AudioClip | -- | (PRIMARY) The UUID of the AudioClip to play. |
 | Play | `True` or `False` | When true, the AudioSourceComponent will begin to play music as soon as it is able. |
 | Volume | `[0, 1]` | The volume of the AudioSourceComponent. |
 | Attenuation | `InverseDistance`, `LinearDistance`, or `ExponentialDistance` | Defines how the audio becomes quieter as the distance increases between the AudioListenerComponent and this AudioSourceComponent. |
@@ -68,7 +88,7 @@ Stores data for a Camera. A rendered Camera will be rendered from the transforma
 
 | Tag | Description |
 | --- | --- |
-| Camera | The UUID of the Camera to use. |
+| Camera | (PRIMARY) The UUID of the Camera to use. |
 
 ## CanvasComponent
 
@@ -78,21 +98,55 @@ Stores data for a Canvas.
 
 | Tag | Description |
 | --- | --- |
-| Resolution | The Float2 Resolution of the Canvas to use. This is a virtual Canvas size. All child UITransforms will act as if they are within a screen of this size, even if the real screen size is different. |
+| Resolution | (PRIMARY) The Float2 Resolution of the Canvas to use. This is a virtual Canvas size. All child UITransforms will act as if they are within a screen of this size, even if the real screen size is different. |
 
-## DirtyComponent
+## ColliderComponent
+
+Stores data for a physics Collider.
+
+    Shape: Custom
+    Mesh: [UUID]
+    Offset: (0, 0.5, 0)
+    Size: (1, 1, 1)
+    Static: True
+    Trigger: True
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Shape | `Empty`, `Box`, `Sphere`, `Capsule`, `Cylinder`, `Cone`, or `Custom` | The shape of the Collider. |
+| Mesh | -- | The UUID of the mesh data, if this is a `Custom` Collider. |
+| Offset | `Float3` | The offset of the Collider from the Entity's origin. |
+| Size | `Float3` | The size of the Collider, centered on the Entity's origin + offset. |
+| Static | `True` or `False` | When true, the Collider will not move by normal means. When false, it can be controlled with a RigidBody. |
+| Trigger | `True` or `False` | When true, no physical collisions will occur, but on trigger functions will still fire. When false, on collision functions will fire. |
+
+## DestroyTag
+
+Marks an Entity for destruction at the end of the frame.
+
+## DirtyTag
 
 Marks a Transform on a Component as dirty, and needs to be updated.
 
-This component has no values.
+## DirtyTextTag
 
-## EnabledComponent
+Marks a TextComponent as dirty, and needs to be regenerated.
+
+## EnabledTag
 
 Enabled a Component and allows it to be updated, drawn, etc.
 
 This component has no values.
 
-## Layer Component
+## GravityComponent
+
+    Scale: 1.0
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Scale | `(-inf, inf)` | (PRIMARY) The scale of gravity on this Entity. |
+
+## LayerComponent
 
 Holds the Layer(s) that this Entity belongs to.
 
@@ -100,7 +154,27 @@ Holds the Layer(s) that this Entity belongs to.
 
 | Tag | Values | Description |
 | --- | --- | --- |
-| Layer | [0, inf) | The Layer(s) an Entity is on. These are flags, represented as an integer. |
+| Layer | `[0, inf)` | (PRIMARY) The Layer(s) an Entity is on. These are flags, represented as an integer. |
+
+## MaskComponent
+
+Produces a mask that other objects can use.
+
+    Value: 1
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Value | `[0, inf)` | The mask ID. |
+
+## MaskedComponent
+
+Tests against a mask that another object produced. Any part of this object not rendered behind a mask of the corresponding value will not be visible.
+
+    Value: 1
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Value | `[0, inf)` | The mask ID. |
 
 ## MeshComponent
 
@@ -112,19 +186,49 @@ Holds a Mesh for an Entity.
 
 | Tag | Values | Description |
 | --- | --- | --- |
-| Type | `Empty`, `Custom` or any other `Minty::MeshType` | The type of the Mesh. If the Type is anything other than Custom, the Mesh Tag can be omitted. |
+| Type | `Empty`, `Custom` or any other `Minty::MeshType` | (PRIMARY) The type of the Mesh. If the Type is anything other than Custom, the Mesh Tag can be omitted. |
 | Mesh | -- | The UUID to the Mesh. |
 | Material | -- | The Material to use when rendering this Mesh. |
 
 ## NameComponent
 
-Holds the name of an Entity.
+This component holds a name for an Entity. It does not store the value like normal Components, instead, it is directly tied into the Entity line. For example:
 
-    Name: MyName
+    MyEntity: [UUID]
 
-| Tag | Description |
-| --- | --- |
-| Name | The name of the Entity. |
+## PositionComponent
+
+Holds the physics position data.
+
+    Position: (0, 0, 0)
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Position | -- | (PRIMARY) The position of the Entity. |
+
+## PrefabComponent
+
+Holds the UUID of a prefab. This is only used internally. If you want to use a prefab, do the following:
+
+MyPrefab.pre.minty
+
+    Object: 0000000000000001
+        Transform: (0, 1, 0)
+        Enabled
+        Visible
+        Mesh: Cube
+            Material: [UUID]
+
+MyPrefab.pre.minty.meta
+
+    : 0123456789abcdef
+
+MyScene.sce.minty
+
+    ...
+    Entities
+        ObjectInstance: [0123456789abcdef]
+            Transform: (0, 0, 0)
 
 ## RelationshipComponent
 
@@ -134,7 +238,54 @@ Holds the relational information between this Entity and those around it.
 
 | Tag | Description |
 | --- | --- |
-| Parent | The UUID of the parent Entity. |
+| Parent | (PRIMARY) The UUID of the parent Entity. |
+
+## RigidBodyComponent
+
+Holds the physics rigid body data.
+
+    Mass: 1
+    Friction: 1
+    Bounce: 0
+    Constraints
+        Rotation: X|Y|Z
+    Collider: [UUID]
+    Kinematic: True
+    Static: False
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Mass | `[0, inf)` | The simulated mass of the Entity. |
+| Friction | `[0, 1]` | The simulated friction of the Entity. |
+| Bounce | `[0, 1]` | The simulated bounciness of the Entity. |
+| Constraints | `X`, `Y`, and/or `Z` | For Rotation or Position (WIP as of 2/5/2026), do not allow the object to be rotated/moved by the physics simulation on the given axes. |
+| Collider | -- | The UUID of the Collider to use for the physics simulation. |
+| Kinematic | `True` or `False` | When true, the object will not be simulated, but can still be moved and interacted with. |
+| Static | `True` or `False` | When true, the object will not be simulated and cannot move, but can still be interacted with. Ideal for level geometry. |
+
+## RotationComponent
+
+Holds the physics rotation data.
+
+    Rotation: (0, 0, 0)
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Rotation | -- | (PRIMARY) The rotation of the Entity. |
+
+## ScaleComponent
+
+Holds the physics scale data.
+
+    Scale: (0, 0, 0)
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Scale | -- | (PRIMARY) The scale of the Entity. |
+
+## SnapTag
+
+The entity will snap to the defined grid size when the physics simulation acts upon the Entity.
 
 ## SpriteComponent
 
@@ -146,7 +297,7 @@ Holds data to render a Sprite.
 
 | Tag | Values | Description |
 | --- | --- | --- |
-| Sprite | -- | The UUID to the Sprite to use. |
+| Sprite | -- | (PRIMARY) The UUID to the Sprite to use. |
 | Color | A hex value or color name | The Color to render the Sprite with. |
 
 ## TextComponent
@@ -161,7 +312,7 @@ Holds text to render.
 
 | Tag | Values | Description |
 | --- | --- | --- |
-| Text | -- | The text to render. |
+| Text | -- | (PRIMARY) The text to render. |
 | Color | A hex value or color name | The Color to render the Text with. |
 | Font | -- | The Font to use to render the Text. |
 | Size | [1, inf) | The size of the Font to use to render the Text. |
@@ -177,7 +328,7 @@ Holds a Transform for an Entity.
 
 | Tag | Description |
 | --- | --- |
-| Position | The Float3 position of the Entity within the Scene. |
+| Position | (PRIMARY) The Float3 position of the Entity within the Scene. |
 | Rotation | The Float3 euler angles of the Entity within the Scene. |
 | Scale | The Float3 scale of the Entity within the Scene. |
 
@@ -216,11 +367,20 @@ This component holds a UUID for an Entity. It does not store the value like norm
 
     MyEntity: [UUID]
 
-## VisibleComponent
 
-Makes a Component Visible and allows it to be drawn.
+## VelocityComponent
 
-This component has no values.
+Holds the physics velocity data.
+
+    Velocity: (0, 0, 0)
+
+| Tag | Values | Description |
+| --- | --- | --- |
+| Velocity | -- | (PRIMARY) The velocity of the Entity. |
+
+## VisibleTag
+
+Makes an Entity visible and allows it to be drawn.
 
 # Systems
 
