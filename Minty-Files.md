@@ -1,4 +1,4 @@
-This page is a list of Minty engine file types and how they are structured. All files, components, etc. are case-sensitive. The examples for each of the following use the default values, or use "My___" if the default would normally be empty. Any instance of `[UUID]` is expected to be a `UUID`, such as `def0000000000014`.
+This page is a list of Minty engine file types and how they are structured. All files, components, etc. are case-sensitive and their values are order-sensitive. The examples for each of the following use the default values, or use "My___" if the default would normally be empty. Any instance of `[UUID]` is expected to be a `UUID`, such as `def0000000000014`.
 
 # Syntax
 
