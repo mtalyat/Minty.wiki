@@ -1,6 +1,6 @@
 Welcome to the Minty wiki!
 
-# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" alt="The Minty engine logo." width=24> Features
+# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22> Features <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22>
 
 The engine contains all of the following features:
 * Dynamic asset and scene loading
@@ -18,7 +18,7 @@ The engine contains all of the following features:
 * Font rendering
 * Helpful debugging code
 
-# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" alt="The Minty engine logo." width=24> Goals
+# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22> Goals <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22>
 
 The goal of the Minty engine is to provide a performant, yet easy to use, game engine. In the future, these are features that would be ideal to include:
 * A physics system
@@ -26,11 +26,11 @@ The goal of the Minty engine is to provide a performant, yet easy to use, game e
 * An editor
 * A scripting system
 
-# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" alt="The Minty engine logo." width=24> Inspiration
+# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22> Inspiration <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22>
 
 The inspiration came to make this game engine immediately following the [2023 Unity pricing model change disaster](https://www.theverge.com/2023/9/12/23870547/unit-price-change-game-development). I took a look at my options, and decided: you know what, I can just make it myself. And so I did. Thanks Unity.
 
-# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" alt="The Minty engine logo." width=24> Technology
+# <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22> Technology <image src="https://github.com/mtalyat/Minty/blob/main/Images/Mint.png" width=22>
 
 The Minty game engine is a feature rich game engine, built with various libraries and tools.
 * [EnTT](https://github.com/skypjack/entt) for the Entity Component System
