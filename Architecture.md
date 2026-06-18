@@ -1,3 +1,7 @@
+***NOTE:*** This page refers to the [old architecture](https://github.com/mtalyat/Minty/tree/old-architecture) and has not yet been updated!
+
+----------------
+
 <image src="https://github.com/mtalyat/Minty/blob/main/Images/Icon.png" alt="The Minty engine logo." width=200>
 
 This is an overview of the architecture for the Minty game engine. All of the code is documented with XML style comments, so you are welcome to read those directly for more specific information on the functions, etc. This document provides a high level overview of the classes and how they interact with one another.
